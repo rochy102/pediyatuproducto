@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronto Catálogo · Ofertas del Mes 🔥</title>
+<meta name="description" content="Ofertas con stock limitado. Tecnología, belleza, auto y hogar con envío a todo Paraguay.">
+<meta property="og:title" content="Pronto Catálogo · Ofertas del Mes 🔥">
+<meta property="og:description" content="Stock limitado. Pedí el tuyo antes que se agote.">
+<meta property="og:image" content="https://i.postimg.cc/fyLxCvvn/PROD20260316-69b831a76fc08.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFF6EC;
+  --ink:#221405;
+  --naranja:#FD7E14;
+  --naranja-osc:#D9610A;
+  --rojo:#E03131;
+  --amarillo:#FFD43B;
+  --crema:#FFFFFF;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.45;
+  padding-bottom:20px;
+}
+.anton{font-family:'Anton',Impact,sans-serif;letter-spacing:.5px}
+
+/* ── Marquee superior ── */
+.marquee{
+  background:var(--ink);color:var(--amarillo);
+  overflow:hidden;white-space:nowrap;
+  font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:1.5px;
+  padding:7px 0;
+}
+.marquee span{display:inline-block;animation:slide 18s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee span{animation:none}}
+
+/* ── Header ── */
+header{
+  background:linear-gradient(160deg,var(--naranja) 0%,var(--naranja-osc) 100%);
+  color:#fff;text-align:center;
+  padding:26px 18px 30px;
+  position:relative;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),0 100%);
+}
+header .tienda{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:3px;opacity:.92}
+header h1{font-size:clamp(2rem,9vw,2.9rem);line-height:1.02;text-transform:uppercase;margin:6px 0 4px;text-shadow:3px 3px 0 rgba(0,0,0,.18)}
+header p{font-size:.95rem;font-weight:600;opacity:.95;max-width:330px;margin:0 auto}
+
+/* ── Countdown ── */
+.cuenta{
+  display:flex;justify-content:center;gap:8px;margin-top:14px;
+}
+.cuenta .box{
+  background:var(--ink);color:var(--amarillo);
+  border-radius:10px;padding:6px 10px;min-width:56px;
+}
+.cuenta .num{font-family:'Anton';font-size:1.3rem;line-height:1}
+.cuenta .lbl{font-size:.58rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;color:#fff;opacity:.8}
+
+/* ── Filtros ── */
+.filtros{
+  display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px;
+  scrollbar-width:none;position:sticky;top:0;z-index:30;
+  background:linear-gradient(var(--paper) 75%,transparent);
+}
+.filtros::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:2px solid var(--ink);background:#fff;color:var(--ink);
+  font-family:'Archivo';font-weight:800;font-size:.82rem;
+  padding:8px 16px;border-radius:99px;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);transition:all .15s;
+}
+.chip.activo{background:var(--ink);color:var(--amarillo)}
+.chip:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+
+/* ── Grid productos ── */
+.grid{display:grid;gap:18px;padding:14px 16px 30px;max-width:520px;margin:0 auto}
+@media(min-width:760px){.grid{max-width:960px;grid-template-columns:1fr 1fr}}
+
+.card{
+  background:var(--crema);border:2.5px solid var(--ink);border-radius:var(--radius);
+  overflow:hidden;box-shadow:5px 5px 0 var(--ink);
+  display:flex;flex-direction:column;
+}
+.card.oculto{display:none}
+.foto{position:relative;aspect-ratio:1/.92;background:#f3ede4;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.sinfoto{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#fde8d2,#fde8d2 14px,#fff3e4 14px,#fff3e4 28px)}
+.foto.sinfoto::after{content:"🛍️";font-size:3.2rem}
+.badge-hot{
+  position:absolute;top:12px;left:-4px;
+  background:var(--rojo);color:#fff;font-weight:800;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:1px;
+  padding:6px 14px 6px 12px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.tag-precio{
+  position:absolute;bottom:12px;right:10px;z-index:5;
+  background:var(--amarillo);border:3px solid var(--ink);
+  border-radius:14px;padding:8px 18px 6px;
+  transform:rotate(-4deg);
+  box-shadow:4px 4px 0 var(--ink),0 0 0 5px rgba(255,255,255,.85);
+  text-align:center;
+  animation:latido 2.2s ease-in-out infinite;
+}
+@keyframes latido{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-4deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.tag-precio{animation:none}}
+.tag-precio .gs{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:-3px;color:var(--rojo)}
+.tag-precio .monto{font-family:'Anton';font-size:1.85rem;line-height:1.05}
+
+.info{padding:16px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h2{font-size:1.05rem;font-weight:800;line-height:1.2}
+.info .hook{font-size:.88rem;color:#5a4a35;font-weight:600}
+
+/* barra de stock */
+.stock{margin-top:4px}
+.stock .txt{font-size:.74rem;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:5px}
+.stock .txt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rojo);animation:tit 1.1s infinite}
+@keyframes tit{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.stock .txt::before{animation:none}}
+.barra{height:8px;background:#efe6d8;border-radius:99px;margin-top:5px;overflow:hidden;border:1.5px solid var(--ink)}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--rojo),var(--naranja));border-radius:99px}
+
+.cta{
+  margin-top:auto;display:block;text-align:center;text-decoration:none;
+  background:var(--naranja);color:#fff;font-weight:800;font-size:1rem;
+  text-transform:uppercase;letter-spacing:1px;
+  border:2.5px solid var(--ink);border-radius:14px;
+  padding:13px 10px;box-shadow:3px 3px 0 var(--ink);
+  transition:transform .12s,box-shadow .12s;
+}
+.cta:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+
+/* ── Confianza ── */
+.confianza{
+  display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+  padding:10px 16px 26px;font-size:.78rem;font-weight:700;color:#6b5740;text-align:center;
+}
+.confianza div{display:flex;align-items:center;gap:5px}
+
+
+footer{text-align:center;font-size:.74rem;color:#8a7457;padding:6px 16px 26px}
+</style>
+</head>
+<body>
+
+<div class="marquee"><span>
+🔥 Ofertas del mes · Stock limitado · Envíos a todo Paraguay 🚚 &nbsp;·&nbsp; 🔥 Ofertas del mes · Stock limitado · Envíos a todo Paraguay 🚚 &nbsp;·&nbsp; 🔥 Ofertas del mes · Stock limitado · Envíos a todo Paraguay 🚚 &nbsp;·&nbsp; 🔥 Ofertas del mes · Stock limitado · Envíos a todo Paraguay 🚚 &nbsp;·&nbsp;
+</span></div>
+
+<header>
+  <div class="tienda">Pronto Catálogo</div>
+  <h1 class="anton">Ofertas que<br>vuelan 🔥</h1>
+  <p>Lo más pedido del mes, a precio de locura. Cuando se acaba, se acaba.</p>
+  <div class="cuenta" aria-label="La oferta termina en">
+    <div class="box"><div class="num anton" id="hh">00</div><div class="lbl">Horas</div></div>
+    <div class="box"><div class="num anton" id="mm">00</div><div class="lbl">Min</div></div>
+    <div class="box"><div class="num anton" id="ss">00</div><div class="lbl">Seg</div></div>
+  </div>
+</header>
+
+<nav class="filtros" aria-label="Categorías">
+  <button class="chip activo" data-cat="todos">Todo 🛒</button>
+  <button class="chip" data-cat="tecno">Tecnología 📱</button>
+  <button class="chip" data-cat="belleza">Belleza ✨</button>
+  <button class="chip" data-cat="auto">Auto 🚗</button>
+  <button class="chip" data-cat="hogar">Hogar 🏠</button>
+</nav>
+
+<main class="grid" id="grid">
+
+  <!-- PROYECTOR -->
+  <article class="card" data-cat="tecno">
+    <div class="foto">
+      <span class="badge-hot">🔥 El más vendido</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/fyLxCvvn/PROD20260316-69b831a76fc08.jpg" alt="Proyector Inteligente Blulory T7" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 699.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Proyector Smart Blulory T7 — Cine en tu casa</h2>
+      <p class="hook">Netflix, YouTube y Disney+ ya integrados. Lo enchufás, conectás al WiFi y tenés pantalla GIGANTE en tu pared. Ideal para pelis y partidos ⚽</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 8 unidades!</div>
+        <div class="barra"><i style="width:22%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/proyector-inteligente-blulory-t7-tu-cine-en-casa-tps-34411">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- SMARTWATCH -->
+  <article class="card" data-cat="tecno">
+    <div class="foto">
+      <span class="badge-hot">⌚ Tendencia</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/ZnM6MyfR/PROD20260310-69b07e899b7c4.jpg" alt="Smartwatch Haylou S6" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 298.500</span></div>
+    </div>
+    <div class="info">
+      <h2>Smartwatch Haylou S6</h2>
+      <p class="hook">Atendé llamadas desde la muñeca 📞 Pantalla HD de 2.01", monitoreo de ritmo cardíaco, oxígeno y sueño. Se ve caro… pero no lo es.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 6 unidades!</div>
+        <div class="barra"><i style="width:18%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/reloj-smartwatch-haylou-s6-tps-34404">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- IPL -->
+  <article class="card" data-cat="belleza">
+    <div class="foto">
+      <span class="badge-hot">✨ Viral en TikTok</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/HWZ0xfpG/PROD20260508-69fd66ee2dfb6.jpg" alt="Depilador Láser IPL" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 250.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Depilador Láser IPL — Sin salir de casa</h2>
+      <p class="hook">Chau cera, chau cuchilla 🙅‍♀️ Tecnología de luz pulsada que elimina el vello desde la raíz. Una sesión de láser cuesta más que este aparato completo.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 5 unidades!</div>
+        <div class="barra"><i style="width:15%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/depilador-laser-ipl-sin-salir-de-casa-tps-12172">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- ESPEJO LED -->
+  <article class="card" data-cat="belleza">
+    <div class="foto">
+      <span class="badge-hot">💄 Favorito</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/pVGQTg2j/PROD20260415-69dfc6005d4bd.jpg" alt="Espejo LED de mesa para maquillaje" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 175.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Espejo LED de mesa para maquillaje</h2>
+      <p class="hook">Luz que simula la luz natural = maquillaje perfecto SIEMPRE 💡 Compacto y finito: entra en tu cartera para retoques donde sea.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 7 unidades!</div>
+        <div class="barra"><i style="width:24%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/espejo-led-de-mesa-para-maquillaje-tps-12173">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- KARSEELL -->
+  <article class="card" data-cat="belleza">
+    <div class="foto">
+      <span class="badge-hot">🔥 Viral en TikTok</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/tCs3V2Th/PROD20260510-6a00f839bbed8.jpg" alt="Máscara Capilar Karseell con Colágeno" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 110.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Máscara Capilar Karseell con Colágeno</h2>
+      <p class="hook">EL tratamiento viral 🌊 Colágeno + aceite de argán: pelo de seda desde la primera aplicación. Repara hasta el cabello más dañado.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 9 unidades!</div>
+        <div class="barra"><i style="width:28%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/mascara-capilar-karseell-con-colageno-tps-12167">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- SERUM PESTAÑAS -->
+  <article class="card" data-cat="belleza">
+    <div class="foto">
+      <span class="badge-hot">👁️ Resultados reales</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/rF7SGx0Q/PROD20260208-6988f0483fdd7.jpg" alt="Sérum para crecimiento de pestañas BIOAQUA" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 129.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Sérum para crecimiento de pestañas</h2>
+      <p class="hook">Pestañas más largas, fuertes y tupidas en semanas 🦋 Olvidate de las postizas y las extensiones que arruinan tus pestañas naturales.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 10 unidades!</div>
+        <div class="barra"><i style="width:32%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/serum-para-crecimiento-de-pestanas-tps-12164">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- DEPILADORA YES -->
+  <article class="card" data-cat="belleza">
+    <div class="foto">
+      <span class="badge-hot">💸 Precio mínimo</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/X7twKdBM/PROD20260203-69827555dcf26.jpg" alt="Depiladora Yes" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 90.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Depiladora Yes</h2>
+      <p class="hook">Piel suave SIN dolor 🌸 Precisión para todo el cuerpo y vellos finos. A este precio, no hay excusa.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 12 unidades!</div>
+        <div class="barra"><i style="width:35%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/depiladora-yes-tps-12168">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- INFLADOR -->
+  <article class="card" data-cat="auto">
+    <div class="foto">
+      <span class="badge-hot">🚗 Salvavidas</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/T3mnt1n6/PROD20260606-6a2409c562be6.jpg" alt="Inflador de neumáticos portátil 12V" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 170.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Inflador de Neumáticos Portátil 12V</h2>
+      <p class="hook">¿Goma baja a las 6 AM? Lo enchufás al encendedor y en minutos seguís viaje 💨 El accesorio que TODO auto debería tener en el baúl.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 6 unidades!</div>
+        <div class="barra"><i style="width:20%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/inflador-de-neumaticos-portatil-para-vehiculos-compresor-de-aire-inteligente-12v-tps-34409">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- ULTRAMAX -->
+  <article class="card" data-cat="auto">
+    <div class="foto">
+      <span class="badge-hot">💪 Agarre extremo</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/Z536wn6W/PROD20260510-6a01192f64a09.jpg" alt="UltraMax ULT-1007 soporte magnético con ventosa" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 110.000</span></div>
+    </div>
+    <div class="info">
+      <h2>UltraMax ULT-1007 — Soporte con ventosa</h2>
+      <p class="hook">Ventosa de 98 libras de fuerza: no se cae ni en empedrado ni en frenadas bruscas 🛣️ Tu celu firme, vos tranquilo.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 8 unidades!</div>
+        <div class="barra"><i style="width:25%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/ultramax-ult-1007-soporte-magnetico-con-vento-tps-34406">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- SOPORTE 360 -->
+  <article class="card" data-cat="auto">
+    <div class="foto">
+      <span class="badge-hot">📱 Imprescindible</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/LspLwSVg/PROD20260603-6a20dbcd8ec55.webp" alt="Soporte magnético 360 para celular" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 100.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Soporte Magnético 360° para celular</h2>
+      <p class="hook">GPS, llamadas y música siempre a la vista, sin soltar el volante 🧲 Giro 360°, diseño plegable y compacto. Manejá seguro.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 10 unidades!</div>
+        <div class="barra"><i style="width:30%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/soporte-magnetico-360-para-celular-tps-34408">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- CORTADOR -->
+  <article class="card" data-cat="hogar">
+    <div class="foto">
+      <span class="badge-hot">🥗 Ahorrá tiempo</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/vHGRYxZ8/cortador.png" alt="Cortador y rallador multifunción manual" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 140.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Cortador y Rallador Multifunción</h2>
+      <p class="hook">Cortá, rallá y picá en SEGUNDOS, sin cuchillo y sin lágrimas 🧅 Tu mejor aliado para cocinar más rápido todos los días.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 9 unidades!</div>
+        <div class="barra"><i style="width:28%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/cortador-y-rallador-multifuncion-manual-tps-12139">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+  <!-- ORGANIZADOR HUEVOS -->
+  <article class="card" data-cat="hogar">
+    <div class="foto">
+      <span class="badge-hot">🥚 Orden total</span>
+      <img referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('sinfoto');this.remove()" src="https://i.postimg.cc/PqjY9HMB/PROD20260512-6a03aba88c4fb.png" alt="Organizador de huevos para heladera" loading="lazy">
+      <div class="tag-precio"><span class="gs">Solo</span><span class="monto">Gs. 90.000</span></div>
+    </div>
+    <div class="info">
+      <h2>Organizador de Huevos (hasta 24)</h2>
+      <p class="hook">Heladera impecable y huevos siempre a mano 🥚 Diseño vertical que ahorra espacio. Lo ves una vez y lo necesitás.</p>
+      <div class="stock">
+        <div class="txt">¡Quedan solo 14 unidades!</div>
+        <div class="barra"><i style="width:40%"></i></div>
+      </div>
+      <a class="cta" href="https://pronto-catalogo.zappy.com.py/organizador-de-huevos-tps-12140">Lo quiero ya 🛒</a>
+    </div>
+  </article>
+
+</main>
+
+<div class="confianza">
+  <div>🚚 Envíos a todo el país</div>
+  <div>🔒 Compra protegida</div>
+  <div>💬 Atención personalizada</div>
+</div>
+
+<footer>© 2026 Pronto Catálogo · Asunción, Paraguay</footer>
+
+
+<script>
+// Countdown: termina a medianoche y se reinicia cada día (urgencia permanente)
+function tick(){
+  const ahora = new Date();
+  const fin = new Date(ahora); fin.setHours(23,59,59,999);
+  let d = Math.max(0, fin - ahora);
+  const h = Math.floor(d/3600000); d%=3600000;
+  const m = Math.floor(d/60000); d%=60000;
+  const s = Math.floor(d/1000);
+  document.getElementById('hh').textContent = String(h).padStart(2,'0');
+  document.getElementById('mm').textContent = String(m).padStart(2,'0');
+  document.getElementById('ss').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// Filtros por categoría
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('activo'));
+    chip.classList.add('activo');
+    const cat = chip.dataset.cat;
+    document.querySelectorAll('.card').forEach(card=>{
+      card.classList.toggle('oculto', cat!=='todos' && card.dataset.cat!==cat);
+    });
+    window.scrollTo({top:document.querySelector('.filtros').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
